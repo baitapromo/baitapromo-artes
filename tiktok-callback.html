@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Baita Promo — Autorização TikTok Shop</title>
+<style>
+  body{font-family:Poppins,Arial,sans-serif;max-width:640px;margin:0 auto;padding:40px 20px;color:#222;background:#fffaf5;text-align:center}
+  h1{color:#FF5A1F}
+  #cod{word-break:break-all;background:#fff;border:2px dashed #FF5A1F;border-radius:12px;padding:16px;font-family:monospace;font-size:1rem;margin:20px 0}
+  button{background:#22a55a;color:#fff;border:none;border-radius:24px;padding:12px 28px;font-size:1rem;cursor:pointer}
+  .ok{color:#22a55a;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>Baita Promo</h1>
+<div id="msg"></div>
+<script>
+  var p = new URLSearchParams(location.search);
+  var code = p.get("code") || p.get("auth_code");
+  var m = document.getElementById("msg");
+  if (code) {
+    m.innerHTML = '<p class="ok">✅ Autorização recebida!</p><p>Copie o código abaixo e cole no arquivo <b>colar_tiktok_codigo.bat</b> no computador do robô (não envie por chat).</p><div id="cod"></div><button id="b">Copiar código</button>';
+    document.getElementById("cod").textContent = code;
+    document.getElementById("b").onclick = function () {
+      try { navigator.clipboard.writeText(code); this.textContent = "Copiado ✔"; } catch (e) {}
+    };
+  } else {
+    m.innerHTML = '<p>Esta página recebe a autorização do TikTok Shop para o Baita Promo.</p><p>Nenhum código foi recebido.</p>';
+  }
+</script>
+</body>
+</html>
