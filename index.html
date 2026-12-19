@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Baita Promo — ofertas de hoje</title>
-<meta name="description" content="As melhores ofertas da Shopee, Mercado Livre e Amazon, atualizadas o dia todo.">
+<meta name="description" content="As melhores ofertas da Shopee, Mercado Livre, Amazon, Magalu e AliExpress, atualizadas o dia todo.">
 <meta property="og:title" content="Baita Promo — ofertas de hoje">
-<meta property="og:description" content="Promoções conferidas da Shopee, Mercado Livre e Amazon.">
+<meta property="og:description" content="Promoções conferidas da Shopee, Mercado Livre, Amazon, Magalu e AliExpress.">
 <meta name="theme-color" content="#FF5A1F">
 <style>
 :root{--lar:#FF5A1F;--pre:#161616;--cre:#FFF8EC;--cin:#6b6b6b}
@@ -51,6 +51,8 @@ footer{text-align:center;font-size:12px;color:var(--cin);padding:0 16px 30px;lin
   <button data-l="shopee">Shopee</button>
   <button data-l="ml">Mercado Livre</button>
   <button data-l="amazon">Amazon</button>
+  <button data-l="magalu">Magalu</button>
+  <button data-l="aliexpress">AliExpress</button>
 </nav>
 <main id="lista"><div class="vazio">Carregando ofertas…</div></main>
 <footer>Preços e estoque podem mudar a qualquer momento: confira na loja antes de comprar.<br>
@@ -58,7 +60,7 @@ Os links são de afiliado: você paga o mesmo preço e ajuda o Baita Promo a con
 <span id="atualizado"></span></footer>
 <script>
 if(new Date()>new Date(new Date().getFullYear(),11,25,23,59))document.getElementById("natal-box").remove();
-const NOMES={shopee:"Shopee",ml:"Mercado Livre",amazon:"Amazon"};
+const NOMES={shopee:"Shopee",ml:"Mercado Livre",amazon:"Amazon",magalu:"Magalu",aliexpress:"AliExpress"};
 let dados=null, filtro="";
 const brl=v=>v==null?"":v.toLocaleString("pt-BR",{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
 function tempo(ts){const m=Math.round((Date.now()/1000-ts)/60);if(m<60)return m<=1?"agora":`há ${m} min`;const h=Math.round(m/60);return h<24?`há ${h}h`:`há ${Math.round(h/24)} dia(s)`}
@@ -77,7 +79,7 @@ function render(){
     if(o.de&&o.por&&o.de>o.por)b.appendChild(el("div","de",`R$ ${brl(o.de)}`));
     if(o.por)b.appendChild(el("div","por",`R$ ${brl(o.por)}`));
     b.appendChild(el("div","quando",tempo(o.quando)));
-    const a=el("a","btn",o.loja==="ml"?"Ver no Mercado Livre":`Ver na ${NOMES[o.loja]||"loja"}`);a.href=o.link;a.target="_blank";a.rel="noopener sponsored";
+    const a=el("a","btn",(o.loja==="ml"||o.loja==="magalu")?`Ver no ${NOMES[o.loja]}`:`Ver na ${NOMES[o.loja]||"loja"}`);a.href=o.link;a.target="_blank";a.rel="noopener sponsored";
     b.appendChild(a);c.appendChild(b);L.appendChild(c);
   }
 }
