@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baita Promo · Grupo de ofertas grátis</title>
+<meta name="description" content="Grupo de ofertas grátis no WhatsApp, só do que você gosta. Preço conferido antes de mandar.">
+<meta property="og:title" content="Baita Promo · Grupo de ofertas grátis">
+<meta property="og:description" content="Ofertas reais do Mercado Livre, Shopee, Amazon e Magalu. Grátis, pode silenciar, sai quando quiser.">
+<meta name="theme-color" content="#161616">
+<style>
+:root{--cor:#FF5A1F;--pre:#161616;--cre:#FFF4E6;--cin:#6b6b6b;--wa:#1fa855}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--cre);color:var(--pre)}
+.top{background:var(--cor);color:#fff;padding:22px 18px 30px;text-align:center}
+.logo{display:inline-flex;align-items:center;gap:8px;background:var(--cre);color:var(--pre);border-radius:12px;padding:6px 12px;transform:rotate(-3deg);font-weight:900;font-size:18px}
+.logo b{background:var(--pre);color:var(--cre);border-radius:7px;padding:3px 8px;font-size:14px}
+.nicho{display:inline-block;margin-top:12px;background:rgba(0,0,0,.18);border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
+h1{margin:12px auto 6px;font-size:27px;line-height:1.15;max-width:520px}
+.sub{margin:0 auto;font-weight:600;max-width:480px;line-height:1.4}
+.botoes{max-width:520px;margin:-18px auto 0;padding:0 16px;position:relative}
+.botoes a{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:#fff;font-weight:900;font-size:20px;border-radius:16px;padding:19px 14px;background:var(--wa);box-shadow:0 4px 14px rgba(0,0,0,.22);border:3px solid #fff}
+.botoes a:active{transform:scale(.98)}
+.selos{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--cin);font-weight:700;margin:12px 16px 0}
+h2{text-align:center;font-size:18px;margin:24px 16px 4px}
+.h2sub{text-align:center;font-size:13px;color:var(--cin);margin:0 16px 10px}
+main{max-width:720px;margin:0 auto;padding:0 12px 10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:#fff;border-radius:14px;overflow:hidden;position:relative;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card img{width:100%;aspect-ratio:1;object-fit:contain;padding:8px;background:#fff}
+.off{position:absolute;top:8px;right:8px;background:var(--cor);color:#fff;font-weight:900;border-radius:999px;padding:4px 8px;font-size:12px}
+.b{padding:6px 10px 10px}
+.loja{font-size:11px;font-weight:700;color:var(--cin);text-transform:uppercase}
+.t{font-size:13px;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
+.de{font-size:12px;color:var(--cin);text-decoration:line-through}
+.por{font-size:18px;font-weight:900;color:#0B6B3A}
+.como{max-width:520px;margin:18px auto 0;padding:0 18px 0 36px;font-size:15px;line-height:1.55}
+.como li{margin-bottom:6px}
+.fim{max-width:520px;margin:20px auto 0;padding:0 16px 10px}
+.fim a{display:flex;justify-content:center;text-decoration:none;color:#fff;font-weight:900;font-size:18px;border-radius:16px;padding:16px;background:var(--wa)}
+footer{text-align:center;font-size:12px;color:var(--cin);padding:12px 16px 30px;line-height:1.5}
+.aviso{max-width:520px;margin:30px auto;padding:16px;background:#fff;border-radius:14px;text-align:center;font-weight:600}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="logo">BAITA <b>PROMO</b></div><br>
+  <span class="nicho" id="nicho">Ofertas</span>
+  <h1 id="titulo">Ofertas de verdade, todo dia, de graça 🔥</h1>
+  <p class="sub" id="sub">A gente garimpa e confere o preço antes de mandar. Você só escolhe o que quer.</p>
+</div>
+<div class="botoes"><a id="b1" href="#">📲 Entrar no grupo grátis</a></div>
+<div class="selos"><span>✅ Grátis</span><span>🔕 Pode silenciar</span><span>👋 Sai quando quiser</span></div>
+<h2>Olha o que saiu no grupo 👇</h2>
+<p class="h2sub" id="quando">ofertas reais, com preço de agora</p>
+<main id="lista"></main>
+<ol class="como">
+  <li><b>Toque em "Entrar no grupo"</b>: abre o WhatsApp direto no grupo.</li>
+  <li><b>Receba só ofertas do seu interesse</b>, com preço antigo, preço novo e link da loja.</li>
+  <li><b>Compre só o que quiser</b>: você paga o mesmo preço da loja.</li>
+</ol>
+<div class="fim"><a id="b2" href="#">📲 Quero entrar no grupo</a></div>
+<footer>Os links são de afiliado: quando você compra por eles, a loja paga uma pequena comissão ao Baita Promo, sem custo nenhum para você.<br>Preços e estoque podem mudar a qualquer momento.</footer>
+<script>
+const NOMES={shopee:"Shopee",ml:"Mercado Livre",amazon:"Amazon",magalu:"Magalu"};
+const P=new URLSearchParams(location.search);
+const nicho=(P.get("n")||"").toLowerCase();
+const src=(P.get("src")||"anuncio").toLowerCase();
+const brl=v=>v==null?"":v.toLocaleString("pt-BR",{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function pixel(id){
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+  s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+  fbq("init",id);fbq("track","PageView",{content_category:nicho||"geral"});
+}
+let jaContou=false;
+function clique(){
+  if(jaContou)return;jaContou=true;
+  try{if(window.fbq)fbq("track","Lead",{content_name:"grupo_"+(nicho||"geral"),content_category:nicho||"geral",source:src})}catch(e){}
+}
+Promise.all([
+  fetch("nichos.json?t="+Date.now()).then(r=>r.json()).catch(()=>({})),
+  fetch("ofertas.json?t="+Date.now()).then(r=>r.json()).catch(()=>({}))
+]).then(([N,J])=>{
+  const g=(N.grupos||{})[nicho];
+  const pix=(g&&g.pixel)||N.pixel||J.pixel;
+  if(pix)pixel(pix);
+  if(!g||!g.convite){
+    // grupo ainda sem link: manda para o grupo geral
+    document.getElementById("nicho").textContent="Ofertas de tudo";
+    const conv=J.whatsapp;
+    for(const id of ["b1","b2"]){const a=document.getElementById(id);if(conv){a.href=conv;a.onclick=clique}else a.style.display="none"}
+  }else{
+    if(g.cor)document.documentElement.style.setProperty("--cor",g.cor);
+    document.getElementById("nicho").textContent=g.nome||nicho;
+    if(g.titulo)document.getElementById("titulo").textContent=g.titulo;
+    if(g.sub)document.getElementById("sub").textContent=g.sub;
+    document.title="Baita Promo · "+(g.nome||"Ofertas")+" · grupo grátis";
+    for(const id of ["b1","b2"]){const a=document.getElementById(id);a.href=g.convite;a.onclick=clique}
+  }
+  const L=document.getElementById("lista");
+  let of=(J.ofertas||[]).filter(o=>o.foto&&o.por&&(o.desconto||0)>=20);
+  if(g&&g.convite)of=of.filter(o=>(g.nichos||[nicho]).includes(o.nicho));
+  for(const o of of.slice(0,6)){
+    const c=el("div","card");const i=el("img");i.src=o.foto;i.alt=o.titulo;i.loading="lazy";i.referrerPolicy="no-referrer";i.onerror=()=>i.remove();c.appendChild(i);
+    if(o.desconto)c.appendChild(el("span","off",`-${o.desconto}%`));
+    const b=el("div","b");b.appendChild(el("div","loja",NOMES[o.loja]||o.loja));b.appendChild(el("div","t",o.titulo));
+    if(o.de&&o.de>o.por)b.appendChild(el("div","de",`R$ ${brl(o.de)}`));b.appendChild(el("div","por",`R$ ${brl(o.por)}`));
+    c.appendChild(b);L.appendChild(c);
+  }
+  if(!L.children.length)document.getElementById("quando").textContent="as ofertas do dia aparecem aqui assim que saírem";
+});
+</script>
+</body>
+</html>
